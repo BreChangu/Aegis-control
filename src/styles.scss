@@ -1,1 +1,41 @@
-/* You can add global styles to this file, and also import other style files */
+/* src/styles.scss */
+
+/* RESET GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Paleta Green Luxury (Dark Mode) */
+  --bg-dark: #051F20;           /* Fondo principal */
+  --bg-surface: #0B2B26;        /* Fondo de tarjetas/paneles */
+  --bg-surface-hover: #163832;  /* Hover en tablas o botones secundarios */
+  
+  --accent-primary: #235347;    /* Botones primarios */
+  --accent-mint: #8EB69B;       /* Textos destacados, links, estados de éxito */
+  
+  --text-main: #DAF1DE;         /* Texto principal de lectura */
+  --text-muted: rgba(142, 182, 155, 0.6); /* --accent-mint con opacidad para subtítulos */
+  
+  /* Colores Semánticos (Terciarios/Complementarios Elegantes) */
+  --status-warning: #B89B5E;    /* Dorado apagado/Ocre para alertas (Evita el amarillo puro) */
+  --status-critical: #C86B5E;   /* Terracota para errores (Evita el rojo puro) */
+  --status-info: #5E92C8;       /* Azul acero sutil para información */
+
+  /* UI Tokens */
+  --border-color: #163832; 
+  --radius: 16px; /* Aumenté el radio a 16px para ese look moderno y suave que buscas */
+  --font-main: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  
+  /* Transiciones */
+  --transition-smooth: all 0.25s ease;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased; /* Clave para que la tipografía se vea "premium" */
+}

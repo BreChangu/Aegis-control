@@ -1,0 +1,35 @@
+/* main-layout.scss */
+
+.app-container {
+  display: flex;
+  height: 100vh;    // Ocupa toda la altura de la ventana
+  width: 100vw;     // Ocupa todo el ancho
+  overflow: hidden; // Evita que aparezcan barras de scroll en toda la app
+  background-color: #fafafa; // Un gris casi blanco, muy corporativo
+}
+
+// Aquí forzamos que el sidebar sea fijo
+app-sidebar {
+  width: 260px;     // Ancho estándar para un sidebar elegante
+  flex-shrink: 0;   // Evita que el sidebar se aplaste
+  height: 100%;
+}
+
+.main-content {
+  flex-grow: 1;     // Esto hace que el lado derecho ocupe todo el resto del espacio
+  display: flex;
+  flex-direction: column; // Apila el Header arriba y el contenido abajo
+  overflow: hidden;
+}
+
+// El header debe ser fijo en la parte superior
+app-header {
+  flex-shrink: 0;
+}
+
+// Aquí está el secreto del espacio "Quiet Luxury"
+.content-body {
+  flex-grow: 1;
+  overflow-y: auto; // Solo esta parte tendrá scroll si la tabla es muy larga
+  padding: 2.5rem;  // ¡Esto es lo que hace que se vea profesional y no apretado!
+}

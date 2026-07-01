@@ -1,0 +1,203 @@
+/* pest-control.scss */
+
+.pest-dashboard {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+  .title-area h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+  }
+}
+
+.table-container {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+
+  .toolbar {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .filter-select {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 2.5rem 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      appearance: none; /* Quitamos flecha nativa para poner una custom después */
+      transition: var(--transition-smooth);
+      
+      &:focus { 
+        border-color: var(--accent-mint); 
+        outline: none; 
+      }
+    }
+
+    .btn-export {
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      font-family: inherit;
+
+      &:hover {
+        background-color: var(--bg-surface-hover);
+        border-color: var(--accent-mint);
+      }
+    }
+  }
+
+  .minimal-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    th {
+      padding: 1rem 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background-color: transparent;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .table-row:hover td { 
+      background-color: rgba(22, 56, 50, 0.4); /* Un hover extremadamente sutil */
+    }
+    
+    .table-row:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+/* Badges Minimalistas */
+.badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+
+  &.badge-critical { background-color: rgba(200, 107, 94, 0.1); color: var(--status-critical); }
+  &.badge-warning { background-color: rgba(184, 155, 94, 0.1); color: var(--status-warning); }
+  &.badge-success { background-color: rgba(142, 182, 155, 0.1); color: var(--accent-mint); }
+  &.badge-info { background-color: rgba(94, 146, 200, 0.1); color: var(--status-info); }
+}
+
+/* Botones de Acción en Tabla */
+.btn-icon {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: var(--transition-smooth);
+
+  &:hover {
+    color: var(--text-main);
+    background-color: var(--bg-surface-hover);
+  }
+}
+
+/* Modal - Glassmorphism Elegante */
+.modal-overlay {
+  position: fixed; top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(5, 31, 32, 0.6); /* Color base con opacidad */
+  backdrop-filter: blur(4px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  width: 100%; max-width: 480px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.5rem;
+    h2 { font-size: 1.25rem; font-weight: 500; }
+    .close-btn { 
+      background: transparent; border: none; color: var(--text-muted); 
+      font-size: 1.2rem; cursor: pointer; transition: var(--transition-smooth);
+      &:hover { color: var(--text-main); }
+    }
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+    label {
+      display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;
+    }
+  }
+
+  .form-control {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    width: 100%;
+    font-family: inherit;
+    transition: var(--transition-smooth);
+    &:focus { border-color: var(--accent-mint); outline: none; }
+  }
+  
+  .modal-actions {
+    display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;
+    
+    .btn-secondary {
+      background: transparent; border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 0.6rem 1.25rem; border-radius: 8px; cursor: pointer; transition: var(--transition-smooth);
+      &:hover { background: var(--bg-surface-hover); }
+    }
+    
+    .btn-primary {
+      background-color: var(--accent-primary); color: var(--text-main);
+      border: none; padding: 0.6rem 1.25rem; border-radius: 8px; font-weight: 500;
+      cursor: pointer; transition: var(--transition-smooth);
+      &:hover:not([disabled]) { background-color: var(--accent-mint); color: var(--bg-dark); }
+      &[disabled] { opacity: 0.5; cursor: not-allowed; }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+<div class="pest-dashboard">
+  <header class="dashboard-header">
+    <div class="title-area">
+      <h1>Control de Plagas</h1>
+      <p class="subtitle">Monitoreo y trazabilidad de tiendas</p>
+    </div>
+  </header>
+
+  <main class="table-container">
+    <div class="toolbar">
+      <div style="flex-grow: 1;">
+        <select class="filter-select" (change)="filtrarPorSupervisor($event)">
+          <option value="">Todos los Supervisores</option>
+          @for (sup of supervisoresDisponibles; track sup) {
+            <option [value]="sup">{{ sup }}</option>
+          }
+        </select>
+      </div>
+      <button class="btn-export" (click)="exportarDashboardPDF()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Exportar General
+      </button>
+    </div>
+
+    <table class="minimal-table">
+      <thead>
+        <tr>
+          <th>Tienda / Sucursal</th>
+          <th>Nivel</th>
+          <th>Foco de Incidencia</th>
+          <th>Última Acción</th>
+          <th>Supervisor</th>
+          <th style="text-align: center;">Evidencia</th>
+          <th style="text-align: center;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tienda of tiendasFiltradas; track tienda.idTienda) {
+          <tr class="table-row">
+            <td class="store-name" (click)="abrirExpediente(tienda)">{{ tienda.nombreTienda }}</td>
+            <td (click)="abrirExpediente(tienda)">
+              <span class="badge" [ngClass]="getBadgeClass(ultimaAccion(tienda).nivelInfesta)">
+                {{ ultimaAccion(tienda).nivelInfesta }}
+              </span>
+            </td>
+            <td (click)="abrirExpediente(tienda)">{{ ultimaAccion(tienda).focoIncidencia.join(', ') }}</td>
+            <td (click)="abrirExpediente(tienda)">{{ ultimaAccion(tienda).accionesRealizadas }}</td>
+            <td class="user-name" (click)="abrirExpediente(tienda)">{{ tienda.supervisor }}</td>
+            
+            <td class="evidence-icon" (click)="abrirExpediente(tienda)">
+              @if (ultimaAccion(tienda).evidenciaUrl) {
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+              }
+            </td>
+            
+            <td class="action-buttons" style="text-align: center;">
+               <button class="btn-icon" (click)="editarTienda(tienda)" title="Editar Información">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+               </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" style="text-align: center; padding: 2rem; color: #71717a;">No hay registros disponibles.</td></tr>
+        }
+      </tbody>
+    </table>
+  </main>
+</div>
+
+@if (mostrarModal) {
+  <div class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Editar Sucursal y Supervisor</h2>
+        <button class="close-btn" (click)="cerrarModal()">✕</button>
+      </div>
+      
+      <form [formGroup]="editForm" (ngSubmit)="guardarEdicion()" class="corporate-form">
+        <div class="form-group">
+          <label>Sucursal Sede</label>
+          <input type="text" formControlName="nombreTienda" class="form-control" placeholder="Ej. CHEDRAUI CENTRO">
+        </div>
+        
+        <div class="form-group">
+          <label>Supervisor Operativo</label>
+          <select formControlName="supervisor" class="form-control select-control">
+            @for (sup of supervisoresDisponibles; track sup) {
+              <option [value]="sup">{{ sup }}</option>
+            }
+          </select>
+        </div>
+        
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-primary" [disabled]="editForm.invalid">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
