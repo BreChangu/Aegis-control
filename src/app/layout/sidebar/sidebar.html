@@ -1,15 +1,17 @@
-<nav class="sidebar-nav">
-  <div class="brand">
-    <h2>Tower.</h2>
+<div class="sidebar-container">
+  <div class="logo">
+    Tower.
   </div>
   
-  <ul class="nav-links">
-    <li><a routerLink="/pest-control" routerLinkActive="active">Control de Plagas</a></li>
-    <li><a routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
-    <li><a routerLink="/reportes" routerLinkActive="active">Reportes</a></li>
-  </ul>
+  <nav>
+    <a routerLink="/pest-control" routerLinkActive="active" class="nav-item">Control de Plagas</a>
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">Dashboard</a>
+    <a routerLink="/reportes" routerLinkActive="active" class="nav-item">Reportes</a>
+  </nav>
 
-  <div class="footer-nav">
-    <a routerLink="/config" routerLinkActive="active">Configuración</a>
-  </div>
-</nav>
+  <div style="flex-grow: 1;"></div>
+
+  <nav>
+    <a routerLink="/config" routerLinkActive="active" class="nav-item">Configuración</a>
+  </nav>
+</div>

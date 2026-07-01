@@ -1,22 +1,25 @@
 /* header.scss */
-.app-header {
-  height: 64px;
-  background-color: white;
-  border-bottom: 1px solid #e2e8f0; /* Línea sutil, muy elegante */
+:host {
+  display: block;
+  width: 100%;
+}
+
+.header-container {
+  height: 70px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   padding: 0 2rem;
-
-  .title {
-    font-size: 0.9rem;
-    color: #64748b;
-    font-weight: 500;
+  
+  .search-bar { 
+    color: var(--text-muted); 
+    font-size: 0.9rem; 
   }
-
-  .user-info {
-    font-size: 0.85rem;
-    color: #1e293b;
-    font-weight: 600;
+  
+  .user-profile { 
+    color: var(--text-main); 
+    font-weight: 500; 
   }
 }

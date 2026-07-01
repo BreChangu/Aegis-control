@@ -1,48 +1,41 @@
 /* sidebar.scss */
-.sidebar-nav {
-  width: 260px;
-  background-color: #0f172a; /* Azul muy oscuro/negro corporativo */
-  color: #94a3b8;
+:host {
+  display: block;
   height: 100%;
+}
+
+.sidebar-container {
+  width: 260px;
+  height: 100%;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  padding: 2rem 1rem;
-  
-  .brand {
+  padding: 1.5rem;
+
+  .logo {
+    color: var(--text-main);
+    font-size: 1.5rem;
     font-weight: 700;
-    color: white;
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-    padding-left: 1rem;
-    letter-spacing: -0.5px;
+    margin-bottom: 3rem;
   }
 
-  .nav-links {
-    list-style: none; /* Quitamos los puntos de las listas */
-    
-    li {
-      margin-bottom: 0.5rem;
-      
-      a {
-        display: block;
-        padding: 0.75rem 1rem;
-        color: #94a3b8;
-        text-decoration: none;
-        border-radius: 6px;
-        transition: all 0.2s ease;
-        font-size: 0.9rem;
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 
-        &:hover {
-          background-color: #1e293b;
-          color: white;
-        }
+  .nav-item {
+    color: var(--text-muted);
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
 
-        &.active { /* Esta clase la pone Angular automáticamente */
-          background-color: #3b82f6;
-          color: white;
-          font-weight: 500;
-        }
-      }
+    &:hover, &.active {
+      background-color: var(--bg-surface-hover);
+      color: var(--text-main);
     }
   }
 }
